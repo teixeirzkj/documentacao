@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "documentacao-udi4",
+  "account_id": "f3e7245919cc3a39981902f7c9d31007",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference service binding (precisa ter o mesmo nome do worker)
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "documentacao-udi4"
+    }
+  ],
+  "r2_buckets": [
+    {
+      // Cache incremental (ISR/revalidatePath) — https://opennext.js.org/cloudflare/caching
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "documentacao-udi4-opennext-cache"
+    }
+  ],
+  "images": {
+    // Otimização do next/image — https://opennext.js.org/cloudflare/howtos/image
+    "binding": "IMAGES"
+  },
+  "observability": { "enabled": true }
+  // Variaveis de ambiente: configuradas como secrets (wrangler secret bulk), nao aqui.
+  // NEXT_PUBLIC_* tambem sao embutidas no bundle em build time a partir do .env.local.
+}
